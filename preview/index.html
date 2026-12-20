@@ -186,6 +186,15 @@
     .path li::after { top: 2px; }
     .path li.move::after { left: -2px; }
   }
+  a.built { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); transition: border-color .15s; }
+  a.built:hover, a.built:focus-visible { border-color: var(--germany); outline: none; }
+  a.built:first-of-type { background: var(--wash); }
+  .built .kind { font-size: 13px; font-weight: 700; color: var(--germany); }
+  .built b { font-size: 18px; line-height: 1.3; }
+  .built .what { font-size: 14px; color: var(--soft); flex: 1; }
+  .built .go { font-size: 14px; font-weight: 600; color: var(--germany); }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -219,6 +228,26 @@
       <p class="note">On-site or hybrid · English C1 · German A1, learning</p>
     </section>
 
+    <!-- ===== built by me ===== -->
+    <a class="box built c4" href="https://isgpaderborn.de" target="_blank" rel="noopener">
+      <span class="kind">Live website</span>
+      <b>isgpaderborn.de</b>
+      <span class="what">I built the website of the Indian student community in Paderborn: events, a guide for new students, partners.</span>
+      <span class="go">Visit the site ↗</span>
+    </a>
+    <a class="box built c4" href="https://github.com/suryamanikumarj/Emotion-Recognition" target="_blank" rel="noopener">
+      <span class="kind">Open source · EEG</span>
+      <b>Reading emotions from brain signals</b>
+      <span class="what">My tested Python pipeline: from raw EEG to a model that recognises 85 % of emotions.</span>
+      <span class="go">See the code ↗</span>
+    </a>
+    <a class="box built c4" href="#projects">
+      <span class="kind">University · EEG</span>
+      <b>Hand and foot movements from EEG</b>
+      <span class="what">Brain-computer interface basics: noise and blink removal, LSTM models, 78 % accuracy.</span>
+      <span class="go">More projects ↓</span>
+    </a>
+
     <!-- ===== about ===== -->
     <section class="box about c12">
       <h2>About me</h2>
@@ -243,7 +272,7 @@
 
     <!-- ===== projects ===== -->
     <section class="box c12">
-      <h2>Projects</h2>
+      <h2 id="projects">Projects</h2>
       <div class="feature">
         <figure class="shot"><img src="../img/eeg-pipeline.gif" alt="Animation of the EEG pipeline: filtering, segmentation, blink rejection and features" loading="lazy"><figcaption>My EEG pipeline step by step, on sample data</figcaption></figure>
         <div class="proj">
