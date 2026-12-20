@@ -128,6 +128,7 @@
   .when { font-size: 14px; color: var(--soft); margin-bottom: 6px; }
   .outcome { background: var(--wash); border-left: 3px solid var(--germany); padding: 10px 14px; font-size: 15px; margin: 6px 0 14px; max-width: 64ch; }
   .smaller { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .smaller.three { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .smaller > div { border-top: 1px solid var(--rule); padding-top: 18px; }
   .smaller p { font-size: 16px; }
 
@@ -145,6 +146,7 @@
   /* ---------------- tablet ---------------- */
   @media (max-width: 900px) {
     .do, .do.four { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .smaller.three { grid-template-columns: 1fr 1fr; }
     .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; }
     .feature.flip .shot { order: 0; }
   }
@@ -164,7 +166,7 @@
     .stops .stop { position: relative; width: auto; transform: none; text-align: left; left: auto !important;
                    top: auto; bottom: auto; padding: 0 0 16px 22px; }
     .stops .stop::before { left: -7px; right: auto; top: 4px; bottom: auto; }
-    .smaller, .way, .do.four { grid-template-columns: 1fr; gap: 24px; }
+    .smaller, .smaller.three, .way, .do.four { grid-template-columns: 1fr; gap: 24px; }
     .headline { font-size: 19px; }
     .now { grid-template-columns: 1fr; margin-bottom: 28px; }
     .now > div + div { border-left: 0; border-top: 1px solid var(--rule); }
@@ -198,7 +200,7 @@
   </header>
 
   <div class="now" aria-label="Right now">
-    <div><span>Working</span><b>Software Tester</b><small>Metamorphosis GmbH, Paderborn</small></div>
+    <div><span>Working</span><b>Junior Software Tester</b><small>Metamorphosis GmbH, Paderborn</small></div>
     <div><span>Studying</span><b>M.Sc. Electrical Systems Engineering</b><small>Paderborn University, signal processing</small></div>
     <div><span>Leading</span><b>President, ISG Paderborn</b><small>Indian Students' Association</small></div>
   </div>
@@ -235,8 +237,8 @@
       </div>
       <div>
         <h3>Development</h3>
-        <p>I like building things, not only breaking them. Python and Java, with clean structure, tests and CI from the start.</p>
-        <p class="tools">Python, Java, Git, pytest, GitHub Actions, GitLab CI</p>
+        <p>I like building things, not only breaking them. I built <a href="https://isgpaderborn.de" target="_blank" rel="noopener">isgpaderborn.de</a> and write Python and Java with tests and CI from the start.</p>
+        <p class="tools">Python, Java, HTML / CSS, Git, pytest, GitHub Actions, GitLab CI</p>
       </div>
       <div>
         <h3>Signals and ML</h3>
@@ -245,7 +247,7 @@
       </div>
       <div>
         <h3>Community</h3>
-        <p>I lead the Indian Students' Association in Paderborn and organise events like Diwali Night with AStA.</p>
+        <p>I lead the Indian Students' Association in Paderborn: Diwali Night with AStA, freshers' meets, and two awards at Intercultural Week 2026.</p>
         <p class="tools">English, Telugu, Hindi, German (learning)</p>
       </div>
     </div>
@@ -265,7 +267,7 @@
       </div>
     </article>
 
-    <div class="smaller">
+    <div class="smaller three">
       <div>
         <div class="number">78 %<small>of movements recognised</small></div>
         <h3>Hand and foot movements from EEG</h3>
@@ -278,15 +280,22 @@
         <div class="when">B.Tech research</div>
         <p>Telling wet, dry, flu and speech-related coughs apart from their sound with frequency analysis. Published in <i>Test Engineering and Management</i>.</p>
       </div>
+      <div>
+        <div class="number">Live<small>isgpaderborn.de</small></div>
+        <h3>A website for our student community</h3>
+        <div class="when">ISG Paderborn, 2026</div>
+        <p>Events, a step-by-step guide for new students from India, university dates and our partners, all in one place. <a href="https://isgpaderborn.de" target="_blank" rel="noopener">Visit the site</a></p>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Along the way</h2>
     <ul class="way">
-      <li>Offered a regular Software Tester position at Metamorphosis after starting as a Werkstudent</li>
-      <li>Worked at two German companies while doing my master's</li>
-      <li class="in">Almost two years testing banking software at IBM</li>
+      <li>Moved from Werkstudent to Junior Software Tester at Metamorphosis (December 2026)</li>
+      <li>Led ISG Paderborn to two awards at Intercultural Week 2026: Best Culture Stand and Spotlight Performance</li>
+      <li class="in">Almost two years at IBM, from Associate System Engineer to Test Specialist</li>
+      <li>Built and run isgpaderborn.de, the website of the Indian Students' Association</li>
       <li>Published my EEG project as an open, tested pipeline</li>
     </ul>
   </section>
