@@ -17,3 +17,10 @@ My personal page: https://suryamanikumarj.github.io
 4. After 1–2 minutes the page is live at https://suryamanikumarj.github.io
 
 To change text, edit `index.html` directly on GitHub (pencil icon) and commit.
+
+## Preview before going live
+
+`preview/index.html` is a test copy of the page, served at
+https://suryamanikumarj.github.io/preview/ with a yellow "Preview" bar and
+hidden from search engines. Changes go there first; once they look right,
+they are copied to the main `index.html`.
