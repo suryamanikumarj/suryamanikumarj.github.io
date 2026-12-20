@@ -211,6 +211,9 @@
   .path.anim.play li > * { opacity: 1; transform: none; }
   @media (max-width: 760px) { .path.anim li::before { transform: scaleY(0); transform-origin: top; } .path.anim.play li::before { transform: none; } }
   @media (prefers-reduced-motion: reduce) { .path.anim li::before, .path.anim li::after, .path.anim li > * { transition: none; transform: none; opacity: 1; } }
+  .rows a.doc { grid-column: 1 / -1; justify-self: start; font-size: 13px; font-weight: 600; color: var(--germany); text-decoration: none; padding: 2px 10px 2px 8px; margin-top: 4px; border: 1px solid #cfe3e3; border-radius: 6px; background: var(--wash); }
+  .rows a.doc::before { content: "✓ "; }
+  .rows a.doc:hover { border-color: var(--germany); }
 </style>
 </head>
 <body>
@@ -280,7 +283,7 @@
         <li style="--i:1" class="in"><b>2020</b><i class="k study">Study</i><span>Graduated and published my first paper</span></li>
         <li style="--i:2" class="in"><b>2021</b><i class="k work">Work</i><span>Software tester at IBM, Pune</span></li>
         <li style="--i:3" class="de move"><b>April 2023</b><i class="k life">New country</i><span>Moved to Germany for my master's</span></li>
-        <li style="--i:4" class="de"><b>2023</b><i class="k work">Work</i><span>Werkstudent in test management at JUNG</span></li>
+        <li style="--i:4" class="de"><b>Aug 2023</b><i class="k work">Work</i><span>Werkstudent in test management at JUNG</span></li>
         <li style="--i:5" class="de"><b>2024</b><i class="k work">Work</i><span>Joined Metamorphosis as Werkstudent</span></li>
         <li style="--i:6" class="de"><b>March 2026</b><i class="k lead">Community</i><span>Became President of ISG Paderborn</span></li>
         <li style="--i:7" class="de now"><b>Dec 2026</b><i class="k work">Work</i><span>Junior Software Tester at Metamorphosis</span></li>
@@ -319,7 +322,7 @@
       <div class="number">2020<small>paper</small></div>
       <h3>What kind of cough is it?</h3>
       <div class="meta">B.Tech research · STFT, audio</div>
-      <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>.</p>
+      <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>. <a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Read the paper</a></p>
     </section>
 
     <!-- ===== work and study ===== -->
@@ -327,11 +330,11 @@
       <h2>Work and study</h2>
       <ul class="rows tight">
         <li><h3><span class="dot"></span>Junior Software Tester · Metamorphosis GmbH</h3><span class="when">Dec 2026 – today</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Software Testing · Metamorphosis GmbH</h3><span class="when">2024 – 2026</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Test Management · JUNG</h3><span class="when">2023 – 2024</span></li>
-        <li><h3><span class="dot"></span>M.Sc. Electrical Systems Engineering · Paderborn University</h3><span class="when">2023 – today</span></li>
-        <li><h3><span class="dot in"></span>Test Specialist · IBM, Pune</h3><span class="when">2021 – 2023</span></li>
-        <li><h3><span class="dot in"></span>B.Tech Electronics &amp; Communication · KL University</h3><span class="when">2016 – 2020</span></li>
+        <li><h3><span class="dot"></span>Werkstudent Software Testing · Metamorphosis GmbH</h3><span class="when">Oct 2024 – Nov 2026</span></li>
+        <li><h3><span class="dot"></span>Werkstudent Test Management · JUNG</h3><span class="when">Aug 2023 – Sep 2024</span><a class="doc" href="https://drive.google.com/file/d/1DMHErekNfitDR4qNA2hrDgdI0DnTGNfe/view?usp=sharing" target="_blank" rel="noopener">Reference letter (PDF)</a></li>
+        <li><h3><span class="dot"></span>M.Sc. Electrical Systems Engineering · Paderborn University</h3><span class="when">Apr 2023 – today</span></li>
+        <li><h3><span class="dot in"></span>Test Specialist · IBM, Pune</h3><span class="when">Apr 2021 – Jan 2023</span><a class="doc" href="https://drive.google.com/file/d/1IVo1NrEzwbd3cu1MGVexfAM3pUNYD0Nq/view?usp=sharing" target="_blank" rel="noopener">Certificate of employment (PDF)</a></li>
+        <li><h3><span class="dot in"></span>B.Tech Electronics &amp; Communication · KL University</h3><span class="when">May 2016 – May 2020</span></li>
       </ul>
     </section>
 
@@ -343,7 +346,7 @@
         <li>Promoted twice: at IBM and at Metamorphosis</li>
         <li>Published my EEG project as a tested open-source pipeline</li>
         <li class="in">Research paper published during my B.Tech</li>
-        <li class="in">Certificates: Machine Learning, Scalable Data Science, Cybersecurity</li>
+        <li class="in">Certificates: <a href="https://coursera.org/share/a39540822c9c6a16c82b8e56aa4b47bb" target="_blank" rel="noopener">Machine Learning</a>, <a href="https://coursera.org/share/9b32be016fdd17ac5809b3ec17129a2a" target="_blank" rel="noopener">Scalable Data Science</a>, Cybersecurity Essentials</li>
       </ul>
     </section>
 
