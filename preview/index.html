@@ -150,6 +150,19 @@
     .contact p { font-size: 19px; }
   }
   @media print { body { background: #fff; } .actions { display: none; } .box { break-inside: avoid; } }
+  dialog.write { width: min(520px, calc(100% - 32px)); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; color: var(--ink); }
+  dialog.write::backdrop { background: rgba(27,36,48,.45); }
+  .write h2 { font-size: 20px; color: var(--ink); margin: 0 0 4px; letter-spacing: 0; }
+  .write p { margin: 0 0 16px; color: var(--soft); font-size: 14px; }
+  .write label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+  .write input, .write textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 9px 11px; border: 1.5px solid var(--rule); border-radius: 8px; }
+  .write input:focus, .write textarea:focus { outline: none; border-color: var(--ink); }
+  .write textarea { min-height: 130px; resize: vertical; }
+  .write .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+  .write button { font: inherit; cursor: pointer; }
+  .write .status { margin: 12px 0 0; font-size: 14px; }
+  .write .status.err { color: #b3261e; }
+  .write .hp { position: absolute; left: -9999px; }
 </style>
 </head>
 <body>
@@ -165,7 +178,7 @@
         <p class="role">Software Tester and Developer, Signal Processing &amp; ML</p>
         <p class="where">From India · in Paderborn, Germany since April 2023</p>
         <div class="actions">
-          <a class="btn main" href="mailto:suryamanikumarj@gmail.com">Write to me</a>
+          <a class="btn main" href="mailto:suryamanikumarj@gmail.com" data-write>Write to me</a>
           <a class="btn" href="https://www.linkedin.com/in/jsuryamani" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/suryamanikumarj" target="_blank" rel="noopener">GitHub</a>
           <a class="btn cv" href="../cv.pdf" target="_blank" rel="noopener" hidden>CV (PDF)</a>
@@ -300,6 +313,62 @@
   fetch("../cv.pdf", { method: "HEAD" }).then(r => {
     if (r.ok) document.querySelectorAll(".cv").forEach(b => b.hidden = false);
   });
+</script>
+<dialog class="write" id="write" aria-labelledby="write-title">
+  <form id="write-form">
+    <h2 id="write-title">Write to me</h2>
+    <p>Your message goes straight to my inbox. I usually reply within two days.</p>
+    <label for="w-name">Your name</label>
+    <input id="w-name" name="name" required autocomplete="name">
+    <label for="w-email">Your email</label>
+    <input id="w-email" name="email" type="email" required autocomplete="email">
+    <label for="w-msg">Message</label>
+    <textarea id="w-msg" name="message" required></textarea>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row">
+      <button type="button" class="btn" id="w-cancel">Cancel</button>
+      <button type="submit" class="btn main" id="w-send">Send message</button>
+    </div>
+    <p class="status" id="w-status" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+  // "Write to me" opens a small form; messages are delivered by FormSubmit
+  (() => {
+    const dlg = document.getElementById("write");
+    const form = document.getElementById("write-form");
+    const status = document.getElementById("w-status");
+    const send = document.getElementById("w-send");
+    if (!dlg.showModal) return;              // very old browser: keep the email link
+    document.querySelectorAll("[data-write]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault(); status.textContent = ""; status.className = "status"; dlg.showModal();
+    }));
+    document.getElementById("w-cancel").addEventListener("click", () => dlg.close());
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      send.disabled = true; send.textContent = "Sending…";
+      const data = Object.fromEntries(new FormData(form));
+      data._subject = "Website message from " + data.name;
+      data._template = "table";
+      try {
+        const r = await fetch("https://formsubmit.co/ajax/suryamanikumarj@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const j = await r.json();
+        if (!r.ok || j.success === "false" || j.success === false) throw new Error(j.message || "failed");
+        form.reset(); status.textContent = "Message sent. Thank you, I'll get back to you soon.";
+        send.textContent = "Sent";
+        setTimeout(() => { dlg.close(); send.disabled = false; send.textContent = "Send message"; }, 2500);
+      } catch (err) {
+        status.className = "status err";
+        status.innerHTML = 'That didn\'t go through. Please email me at <a href="mailto:suryamanikumarj@gmail.com">suryamanikumarj@gmail.com</a>.';
+        send.disabled = false; send.textContent = "Send message";
+      }
+    });
+  })();
 </script>
 </body>
 </html>
