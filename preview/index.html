@@ -214,6 +214,9 @@
   .rows a.doc { grid-column: 1 / -1; justify-self: start; font-size: 13px; font-weight: 600; color: var(--germany); text-decoration: none; padding: 2px 10px 2px 8px; margin-top: 4px; border: 1px solid #cfe3e3; border-radius: 6px; background: var(--wash); }
   .rows a.doc::before { content: "✓ "; }
   .rows a.doc:hover { border-color: var(--germany); }
+  .path span a { color: inherit; text-decoration: underline; text-decoration-color: var(--india); text-underline-offset: 2px; }
+  .proj a.go { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--germany); text-decoration: none; }
+  .proj a.go:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -280,7 +283,7 @@
       <h2>My path</h2>
       <ol class="path">
         <li style="--i:0" class="in"><b>2016</b><i class="k study">Study</i><span>Started B.Tech in Electronics at KL University</span></li>
-        <li style="--i:1" class="in"><b>2020</b><i class="k study">Study</i><span>Graduated and published my first paper</span></li>
+        <li style="--i:1" class="in"><b>2020</b><i class="k study">Study</i><span>Graduated and published <a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">my first paper</a></span></li>
         <li style="--i:2" class="in"><b>2021</b><i class="k work">Work</i><span>Software tester at IBM, Pune</span></li>
         <li style="--i:3" class="de move"><b>April 2023</b><i class="k life">New country</i><span>Moved to Germany for my master's</span></li>
         <li style="--i:4" class="de"><b>Aug 2023</b><i class="k work">Work</i><span>Werkstudent in test management at JUNG</span></li>
@@ -322,7 +325,8 @@
       <div class="number">2020<small>paper</small></div>
       <h3>What kind of cough is it?</h3>
       <div class="meta">B.Tech research · STFT, audio</div>
-      <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>. <a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Read the paper</a></p>
+      <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>, 2020.</p>
+      <a class="go" href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Read the paper ↗</a>
     </section>
 
     <!-- ===== work and study ===== -->
@@ -345,7 +349,7 @@
         <li>Built and run isgpaderborn.de</li>
         <li>Promoted twice: at IBM and at Metamorphosis</li>
         <li>Published my EEG project as a tested open-source pipeline</li>
-        <li class="in">Research paper published during my B.Tech</li>
+        <li class="in"><a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Research paper</a> published during my B.Tech: predicting the type of cough from its sound</li>
         <li class="in">Certificates: <a href="https://coursera.org/share/a39540822c9c6a16c82b8e56aa4b47bb" target="_blank" rel="noopener">Machine Learning</a>, <a href="https://coursera.org/share/9b32be016fdd17ac5809b3ec17129a2a" target="_blank" rel="noopener">Scalable Data Science</a>, Cybersecurity Essentials</li>
       </ul>
     </section>
