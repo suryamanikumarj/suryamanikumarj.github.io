@@ -86,6 +86,10 @@
   .rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 10px 0; border-top: 1px solid var(--rule); }
   .rows li:first-child { border-top: 0; padding-top: 0; }
   .rows .when { font-size: 13px; color: var(--soft); white-space: nowrap; }
+  .about p { font-size: 18px; line-height: 1.6; max-width: 68ch; margin: 0 0 10px; }
+  .about p:last-child { margin-bottom: 0; }
+  .rows.tight li { padding: 9px 0; }
+  .rows.tight h3 { font-size: 15px; }
   .rows .sub { grid-column: 1 / -1; font-size: 14px; color: var(--soft); }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--germany); }
   .dot.in { background: var(--india); }
@@ -177,6 +181,13 @@
       <p class="note">On-site or hybrid · English C1 · German A1, learning</p>
     </section>
 
+    <!-- ===== about ===== -->
+    <section class="box about c12">
+      <h2>About me</h2>
+      <p>I came to Germany in April 2023 for my master's in Electrical Systems Engineering at Paderborn University. During the week I test image-processing and AI software at Metamorphosis. Outside work I lead ISG Paderborn, the Indian student community, and I built isgpaderborn.de for it.</p>
+      <p>I like work where testing and building meet, so the code I write comes with its own tests.</p>
+    </section>
+
     <!-- ===== journey ===== -->
     <section class="box c12" aria-label="My path from 2016 to today">
       <div class="signal-head"><span class="in">India</span><span class="de">Germany</span></div>
@@ -197,26 +208,6 @@
           <li class="stop de up end" style="left:99.1%"><b>Today</b>Tester, student, ISG President</li>
         </ol>
       </div>
-    </section>
-
-    <!-- ===== experience / education ===== -->
-    <section class="box c7">
-      <h2>Experience</h2>
-      <ul class="rows">
-        <li><h3><span class="dot"></span>Junior Software Tester · Metamorphosis GmbH</h3><span class="when">Dec 2026 – today</span><span class="sub">Regular employee alongside my master's. Testing image-processing and AI software.</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Software Testing · Metamorphosis GmbH</h3><span class="when">Oct 2024 – Nov 2026</span><span class="sub">Tested image-processing and AI software, then offered a regular contract.</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Test Management · JUNG</h3><span class="when">2023 – 2024</span><span class="sub">SAP S/4HANA testing; automated TestRail reporting with Python.</span></li>
-        <li><h3><span class="dot in"></span>Test Specialist · IBM, Pune</h3><span class="when">2021 – 2023</span><span class="sub">Banking applications; Selenium and REST Assured. Started as Associate System Engineer.</span></li>
-        <li><h3><span class="dot in"></span>Intern, Signal &amp; Telecommunication · South Central Railway</h3><span class="when">2018</span></li>
-      </ul>
-    </section>
-
-    <section class="box c5">
-      <h2>Education</h2>
-      <ul class="rows">
-        <li><h3><span class="dot"></span>M.Sc. Electrical Systems Engineering</h3><span class="when">2023 – today</span><span class="sub">Paderborn University · signal processing, machine learning, speech processing, reinforcement learning</span></li>
-        <li><h3><span class="dot in"></span>B.Tech Electronics &amp; Communication</h3><span class="when">2016 – 2020</span><span class="sub">KL University, India · signal and image processing, pattern recognition, machine learning</span></li>
-      </ul>
     </section>
 
     <!-- ===== projects ===== -->
@@ -253,15 +244,17 @@
       <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>.</p>
     </section>
 
-    <!-- ===== skills / achievements ===== -->
+    <!-- ===== work and study ===== -->
     <section class="box c7">
-      <h2>Skills</h2>
-      <p class="label">Testing</p>
-      <div class="tags"><span class="tag">Test planning</span><span class="tag">Regression</span><span class="tag">API testing</span><span class="tag">Selenium</span><span class="tag">REST Assured</span><span class="tag">Cucumber</span><span class="tag">TestRail</span><span class="tag">Jira</span><span class="tag">ML testing</span></div>
-      <p class="label">Development</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML / CSS</span><span class="tag">Git</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span></div>
-      <p class="label">Signals and ML</p>
-      <div class="tags"><span class="tag">Filtering</span><span class="tag">ICA</span><span class="tag">Feature extraction</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">MATLAB</span></div>
+      <h2>Work and study</h2>
+      <ul class="rows tight">
+        <li><h3><span class="dot"></span>Junior Software Tester · Metamorphosis GmbH</h3><span class="when">Dec 2026 – today</span></li>
+        <li><h3><span class="dot"></span>Werkstudent Software Testing · Metamorphosis GmbH</h3><span class="when">2024 – 2026</span></li>
+        <li><h3><span class="dot"></span>Werkstudent Test Management · JUNG</h3><span class="when">2023 – 2024</span></li>
+        <li><h3><span class="dot"></span>M.Sc. Electrical Systems Engineering · Paderborn University</h3><span class="when">2023 – today</span></li>
+        <li><h3><span class="dot in"></span>Test Specialist · IBM, Pune</h3><span class="when">2021 – 2023</span></li>
+        <li><h3><span class="dot in"></span>B.Tech Electronics &amp; Communication · KL University</h3><span class="when">2016 – 2020</span></li>
+      </ul>
     </section>
 
     <section class="box c5">
@@ -276,7 +269,18 @@
       </ul>
     </section>
 
-    <!-- ===== why me ===== -->
+    <!-- ===== skills ===== -->
+    <section class="box c12">
+      <h2>Skills</h2>
+      <p class="label">Testing</p>
+      <div class="tags"><span class="tag">Test planning</span><span class="tag">Regression</span><span class="tag">API testing</span><span class="tag">Selenium</span><span class="tag">REST Assured</span><span class="tag">Cucumber</span><span class="tag">TestRail</span><span class="tag">Jira</span><span class="tag">ML testing</span></div>
+      <p class="label">Development</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML / CSS</span><span class="tag">Git</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span></div>
+      <p class="label">Signals and ML</p>
+      <div class="tags"><span class="tag">Filtering</span><span class="tag">ICA</span><span class="tag">Feature extraction</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">MATLAB</span></div>
+    </section>
+
+
 
     <section class="box contact c12">
       <p>Looking for someone who tests carefully and also builds? Let's talk.</p>
