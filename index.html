@@ -138,6 +138,14 @@
   .way li::before { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--germany); }
   .way li.in::before { background: var(--india); }
 
+  /* ---------------- what matters to you ---------------- */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px; }
+  .who > div { border-left: 3px solid var(--germany); padding-left: 18px; }
+  .who > div:nth-child(5) { border-color: var(--india); }
+  .who p { font-size: 16px; margin-bottom: 8px; }
+  .who a.cv { font-weight: 600; font-size: 15px; }
+  .who a[hidden] { display: none; }
+
   /* ---------------- contact ---------------- */
   .contact { padding: 64px 0 72px; }
   .contact .big { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 22px; max-width: 22em; }
@@ -146,7 +154,7 @@
   /* ---------------- tablet ---------------- */
   @media (max-width: 900px) {
     .do, .do.four { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .smaller.three { grid-template-columns: 1fr 1fr; }
+    .smaller.three, .who { grid-template-columns: 1fr 1fr; }
     .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; }
     .feature.flip .shot { order: 0; }
   }
@@ -166,7 +174,7 @@
     .stops .stop { position: relative; width: auto; transform: none; text-align: left; left: auto !important;
                    top: auto; bottom: auto; padding: 0 0 16px 22px; }
     .stops .stop::before { left: -7px; right: auto; top: 4px; bottom: auto; }
-    .smaller, .smaller.three, .way, .do.four { grid-template-columns: 1fr; gap: 24px; }
+    .smaller, .smaller.three, .way, .do.four, .who { grid-template-columns: 1fr; gap: 24px; }
     .headline { font-size: 19px; }
     .now { grid-template-columns: 1fr; margin-bottom: 28px; }
     .now > div + div { border-left: 0; border-top: 1px solid var(--rule); }
@@ -290,14 +298,30 @@
   </section>
 
   <section>
-    <h2>Along the way</h2>
-    <ul class="way">
-      <li>Moved from Werkstudent to Junior Software Tester at Metamorphosis (December 2026)</li>
-      <li>Led ISG Paderborn to two awards at Intercultural Week 2026: Best Culture Stand and Spotlight Performance</li>
-      <li class="in">Almost two years at IBM, from Associate System Engineer to Test Specialist</li>
-      <li>Built and run isgpaderborn.de, the website of the Indian Students' Association</li>
-      <li>Published my EEG project as an open, tested pipeline</li>
-    </ul>
+    <h2>What matters to you</h2>
+    <div class="who">
+      <div>
+        <h3>If you're a recruiter</h3>
+        <p>Junior Software Tester in Paderborn, open to testing, test automation and junior development roles, and to a master's thesis. On-site or hybrid. English C1, Telugu and Hindi, German A1 and learning.</p>
+        <a class="cv" href="cv.pdf" hidden>Download my CV</a>
+      </div>
+      <div>
+        <h3>If you're a hiring manager</h3>
+        <p>Five years in three companies, and I grew in each: Associate System Engineer to Test Specialist at IBM, Werkstudent to Junior Software Tester at Metamorphosis. As President of ISG I lead a volunteer team that won two awards at Intercultural Week 2026.</p>
+      </div>
+      <div>
+        <h3>If you lead a QA team</h3>
+        <p>Test plans, functional and regression testing, API tests with REST Assured, UI automation with Selenium and Cucumber, defects in Jira. At JUNG I automated TestRail reporting with Python. I also test image-processing and ML algorithms.</p>
+      </div>
+      <div>
+        <h3>If you're a developer</h3>
+        <p>Read my code. My <a href="https://github.com/suryamanikumarj/Emotion-Recognition" target="_blank" rel="noopener">EEG pipeline</a> has 46 automated tests and CI, and I built <a href="https://isgpaderborn.de" target="_blank" rel="noopener">isgpaderborn.de</a> and this page. Python, Java, HTML and CSS.</p>
+      </div>
+      <div>
+        <h3>If you supervise theses</h3>
+        <p>I specialise in signal processing at Paderborn University, have built two EEG project pipelines and published a paper on cough-sound classification. I'm looking for a thesis topic in signal processing or machine learning.</p>
+      </div>
+    </div>
   </section>
 
   <div class="contact">
@@ -315,7 +339,7 @@
 <script>
   // show the CV buttons only if cv.pdf has been uploaded
   fetch("cv.pdf", { method: "HEAD" }).then(r => {
-    if (r.ok) document.querySelectorAll(".btn.cv").forEach(b => b.hidden = false);
+    if (r.ok) document.querySelectorAll(".btn.cv, a.cv").forEach(b => b.hidden = false);
   });
 </script>
 </body>
