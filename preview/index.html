@@ -164,7 +164,7 @@
   .write .status { margin: 12px 0 0; font-size: 14px; }
   .write .status.err { color: #b3261e; }
   .write .hp { position: absolute; left: -9999px; }
-  .path { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .path { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
   .path li { position: relative; padding: 30px 14px 0 0; }
   .path li::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 3px; background: var(--india); }
   .path li.de::before { background: var(--germany); }
@@ -195,6 +195,11 @@
   .built .go { font-size: 14px; font-weight: 600; color: var(--germany); }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .path .k { display: inline-block; font-style: normal; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin: 6px 0 2px; background: #f0f3f6; color: var(--soft); }
+  .path .k.life { background: #e3f1f1; color: var(--germany); }
+  .path .k.lead { background: #fbeedf; color: #a85a12; }
+  .path li.now span { color: var(--ink); font-weight: 600; }
+  .path li.now::after { box-shadow: 0 0 0 5px rgba(15,110,110,.15); }
 </style>
 </head>
 <body>
@@ -260,12 +265,13 @@
     <section class="box c12" aria-label="My path from 2016 to today">
       <h2>My path</h2>
       <ol class="path">
-        <li class="in"><b>2016</b><span>Started B.Tech in Electronics, KL University</span></li>
-        <li class="in"><b>2020</b><span>Graduated and published my first paper</span></li>
-        <li class="in"><b>2021</b><span>Software tester at IBM, Pune</span></li>
-        <li class="de move"><b>April 2023</b><span>Moved to Germany for my master's</span></li>
-        <li class="de"><b>2024</b><span>Joined Metamorphosis as Werkstudent</span></li>
-        <li class="de now"><b>Today</b><span>Junior Software Tester and ISG President</span></li>
+        <li class="in"><b>2016</b><i class="k study">Study</i><span>Started B.Tech in Electronics at KL University</span></li>
+        <li class="in"><b>2020</b><i class="k study">Study</i><span>Graduated and published my first paper</span></li>
+        <li class="in"><b>2021</b><i class="k work">Work</i><span>Software tester at IBM, Pune</span></li>
+        <li class="de move"><b>April 2023</b><i class="k life">New country</i><span>Moved to Germany for my master's</span></li>
+        <li class="de"><b>2024</b><i class="k work">Work</i><span>Joined Metamorphosis as Werkstudent</span></li>
+        <li class="de"><b>March 2026</b><i class="k lead">Community</i><span>Became President of ISG Paderborn</span></li>
+        <li class="de now"><b>Dec 2026</b><i class="k work">Work</i><span>Junior Software Tester at Metamorphosis</span></li>
       </ol>
       <div class="path-legend"><span class="in">India</span><span class="de">Germany</span></div>
     </section>
