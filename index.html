@@ -6,7 +6,7 @@
 <title>Surya Mani Kumar Jakka</title>
 <meta name="description" content="Software tester in Paderborn and M.Sc. student in signal processing. From India, in Germany since April 2023.">
 <meta property="og:title" content="Surya Mani Kumar Jakka">
-<meta property="og:description" content="Software Tester · Signal Processing &amp; ML · Paderborn, Germany">
+<meta property="og:description" content="Software Tester and Developer · Signal Processing &amp; ML · Paderborn, Germany">
 <meta property="og:image" content="https://suryamanikumarj.github.io/img/share.png">
 <meta property="og:url" content="https://suryamanikumarj.github.io/">
 <meta property="og:type" content="website">
@@ -62,6 +62,7 @@
     text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink);
   }
   .btn.main { background: var(--ink); color: #fff; }
+  .btn[hidden] { display: none; }
   .btn:hover { background: var(--ink); color: #fff; }
 
   .headline { font-size: 22px; font-weight: 700; margin: -8px 0 12px; letter-spacing: -0.01em; }
@@ -111,6 +112,9 @@
   .do { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .do > div { border-top: 3px solid var(--germany); padding-top: 18px; }
   .do > div:nth-child(3) { border-color: var(--india); }
+  .do.four { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .do.four > div:nth-child(3) { border-color: var(--germany); }
+  .do.four > div:nth-child(4) { border-color: var(--india); }
   .do p { font-size: 16px; }
   .tools { font-size: 14px; color: var(--soft); }
 
@@ -140,7 +144,7 @@
 
   /* ---------------- tablet ---------------- */
   @media (max-width: 900px) {
-    .do { grid-template-columns: 1fr; gap: 28px; }
+    .do, .do.four { grid-template-columns: 1fr 1fr; gap: 28px; }
     .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; }
     .feature.flip .shot { order: 0; }
   }
@@ -160,7 +164,7 @@
     .stops .stop { position: relative; width: auto; transform: none; text-align: left; left: auto !important;
                    top: auto; bottom: auto; padding: 0 0 16px 22px; }
     .stops .stop::before { left: -7px; right: auto; top: 4px; bottom: auto; }
-    .smaller, .way { grid-template-columns: 1fr; gap: 24px; }
+    .smaller, .way, .do.four { grid-template-columns: 1fr; gap: 24px; }
     .headline { font-size: 19px; }
     .now { grid-template-columns: 1fr; margin-bottom: 28px; }
     .now > div + div { border-left: 0; border-top: 1px solid var(--rule); }
@@ -180,14 +184,14 @@
   <header class="intro">
     <div>
       <h1><span>Surya Mani Kumar</span><span>Jakka</span></h1>
-      <p class="headline">Software Tester, Signal Processing &amp; ML</p>
-      <p class="open">Open to software testing and ML validation roles, and a master's thesis in signal processing</p>
+      <p class="headline">Software Tester and Developer, Signal Processing &amp; ML</p>
+      <p class="open">Open to software testing, test automation and junior development roles, and a master's thesis in signal processing / ML</p>
       <p class="lead">I grew up in India, tested banking software at IBM and moved to Germany in April 2023. Today I test image-processing and AI software in Paderborn and build EEG systems in my master's.</p>
       <div class="actions">
         <a class="btn main" href="mailto:suryamanikumarj@gmail.com">Write to me</a>
         <a class="btn" href="https://www.linkedin.com/in/jsuryamani" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/suryamanikumarj" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn cv" href="cv.pdf" target="_blank" rel="noopener" hidden>CV (PDF)</a>
       </div>
     </div>
     <div class="photo"><img src="img/photo.jpg" alt="Photo of Surya Mani Kumar Jakka" width="156" height="156"></div>
@@ -223,11 +227,16 @@
 
   <section>
     <h2>What I do</h2>
-    <div class="do">
+    <div class="do four">
       <div>
         <h3>Testing</h3>
         <p>Five years of making sure software works: banking apps at IBM, SAP S/4HANA at JUNG, image-processing and AI at Metamorphosis.</p>
         <p class="tools">Selenium, REST Assured, Cucumber, TestRail, Jira, pytest</p>
+      </div>
+      <div>
+        <h3>Development</h3>
+        <p>I like building things, not only breaking them. Python and Java, with clean structure, tests and CI from the start.</p>
+        <p class="tools">Python, Java, Git, pytest, GitHub Actions, GitLab CI</p>
       </div>
       <div>
         <h3>Signals and ML</h3>
@@ -287,12 +296,18 @@
     <div class="actions">
       <a class="btn main" href="mailto:suryamanikumarj@gmail.com">suryamanikumarj@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/jsuryamani" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn cv" href="cv.pdf" target="_blank" rel="noopener" hidden>CV (PDF)</a>
     </div>
   </div>
 
   <footer>Surya Mani Kumar Jakka, Paderborn, 2026</footer>
 </div>
 
+<script>
+  // show the CV buttons only if cv.pdf has been uploaded
+  fetch("cv.pdf", { method: "HEAD" }).then(r => {
+    if (r.ok) document.querySelectorAll(".btn.cv").forEach(b => b.hidden = false);
+  });
+</script>
 </body>
 </html>
