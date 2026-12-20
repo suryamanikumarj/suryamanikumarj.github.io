@@ -104,7 +104,7 @@
   .label { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 
   /* ---- projects ---- */
-  .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  .feature { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 28px; align-items: center; }
   .shot { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
   .shot figcaption { font-size: 12px; color: var(--soft); padding: 6px 10px; border-top: 1px solid var(--rule); }
   .number { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--germany); margin-bottom: 8px; }
@@ -219,6 +219,22 @@
   .path span a { color: inherit; text-decoration: underline; text-decoration-color: var(--india); text-underline-offset: 2px; }
   .proj a.go { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--germany); text-decoration: none; }
   .proj a.go:hover { text-decoration: underline; }
+  .path a.doc { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--germany); text-decoration: none; border-bottom: 1px solid #b9d6d6; }
+  .path a.doc::before { content: "✓ "; }
+  .path a.doc:hover { border-color: var(--germany); }
+  .grid { gap: 14px; }
+  .box { padding: 20px 22px; }
+  @media (max-width: 760px) {
+    .path .k { display: none; }
+    .path li { padding-bottom: 12px; }
+    .path span { margin-top: 0; }
+    .built .what { display: none; }
+    a.built { gap: 2px; padding: 14px 18px; }
+    .about .lead { font-size: 18px; }
+    .about p { font-size: 16px; }
+    .shot { display: none; }
+  }
+  @media (min-width: 961px) { .hero h1 { font-size: 40px; white-space: nowrap; } }
 </style>
 </head>
 <body>
@@ -277,9 +293,8 @@
     <!-- ===== about ===== -->
     <section class="box about c12">
       <h2>About me</h2>
-      <p class="lead">I'm Surya, from India. I studied electronics, spent two years testing banking software at IBM, and in April 2023 moved to Paderborn for my master's.</p>
-      <p>Today I test image-processing and AI software at Metamorphosis, and in my studies I work with brain signals. Testing taught me to ask "how could this break?", and building taught me to answer it myself. That's why the code I write comes with its own tests.</p>
-      <p>Outside work I lead ISG Paderborn, the Indian student community. We help new students settle in, and I built isgpaderborn.de for them.</p>
+      <p class="lead">I'm Surya, from India. After two years testing banking software at IBM, I moved to Paderborn in April 2023 for my master's.</p>
+      <p>Today I test image-processing and AI software at Metamorphosis and work with brain signals in my studies. Testing taught me to ask "how could this break?", and building taught me to answer it, so my code comes with its own tests. Outside work I lead ISG Paderborn, the Indian student community.</p>
     </section>
 
     <!-- ===== journey ===== -->
@@ -288,9 +303,9 @@
       <ol class="path">
         <li style="--i:0" class="in"><b>2016</b><i class="k study">Study</i><span>Started B.Tech in Electronics at KL University</span></li>
         <li style="--i:1" class="in"><b>2020</b><i class="k study">Study</i><span>Graduated and published <a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">my first paper</a></span></li>
-        <li style="--i:2" class="in"><b>2021</b><i class="k work">Work</i><span>Software tester at IBM, Pune</span></li>
+        <li style="--i:2" class="in"><b>2021</b><i class="k work">Work</i><span>Test Specialist at IBM, Pune</span><a class="doc" href="https://drive.google.com/file/d/1IVo1NrEzwbd3cu1MGVexfAM3pUNYD0Nq/view?usp=sharing" target="_blank" rel="noopener">Certificate of employment</a></li>
         <li style="--i:3" class="de move"><b>April 2023</b><i class="k life">New country</i><span>Moved to Germany for my master's</span></li>
-        <li style="--i:4" class="de"><b>Aug 2023</b><i class="k work">Work</i><span>Werkstudent in test management at JUNG</span></li>
+        <li style="--i:4" class="de"><b>Aug 2023</b><i class="k work">Work</i><span>Werkstudent in test management at JUNG</span><a class="doc" href="https://drive.google.com/file/d/1DMHErekNfitDR4qNA2hrDgdI0DnTGNfe/view?usp=sharing" target="_blank" rel="noopener">Reference letter</a></li>
         <li style="--i:5" class="de"><b>2024</b><i class="k work">Work</i><span>Joined Metamorphosis as Werkstudent</span></li>
         <li style="--i:6" class="de"><b>March 2026</b><i class="k lead">Community</i><span>Became President of ISG Paderborn</span></li>
         <li style="--i:7" class="de now"><b>Dec 2026</b><i class="k work">Work</i><span>Junior Software Tester at Metamorphosis</span></li>
@@ -328,17 +343,16 @@
       <p>A desktop application that calculates and tracks monthly insurance payments, sends automatic payment reminders and stores the records.</p>
     </section>
 
-    <!-- ===== work and study ===== -->
+
+    <!-- ===== skills ===== -->
     <section class="box c7">
-      <h2>Work and study</h2>
-      <ul class="rows tight">
-        <li><h3><span class="dot"></span>Junior Software Tester · Metamorphosis GmbH</h3><span class="when">Dec 2026 – today</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Software Testing · Metamorphosis GmbH</h3><span class="when">Oct 2024 – Nov 2026</span></li>
-        <li><h3><span class="dot"></span>Werkstudent Test Management · JUNG</h3><span class="when">Aug 2023 – Sep 2024</span><a class="doc" href="https://drive.google.com/file/d/1DMHErekNfitDR4qNA2hrDgdI0DnTGNfe/view?usp=sharing" target="_blank" rel="noopener">Reference letter (PDF)</a></li>
-        <li><h3><span class="dot"></span>M.Sc. Electrical Systems Engineering · Paderborn University</h3><span class="when">Apr 2023 – today</span></li>
-        <li><h3><span class="dot in"></span>Test Specialist · IBM, Pune</h3><span class="when">Apr 2021 – Jan 2023</span><a class="doc" href="https://drive.google.com/file/d/1IVo1NrEzwbd3cu1MGVexfAM3pUNYD0Nq/view?usp=sharing" target="_blank" rel="noopener">Certificate of employment (PDF)</a></li>
-        <li><h3><span class="dot in"></span>B.Tech Electronics &amp; Communication · KL University</h3><span class="when">May 2016 – May 2020</span></li>
-      </ul>
+      <h2>Skills</h2>
+      <p class="label">Testing</p>
+      <div class="tags"><span class="tag">Test planning</span><span class="tag">Regression</span><span class="tag">API testing</span><span class="tag">Selenium</span><span class="tag">REST Assured</span><span class="tag">Cucumber</span><span class="tag">TestRail</span><span class="tag">Jira</span><span class="tag">ML testing</span></div>
+      <p class="label">Development</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML / CSS</span><span class="tag">Git</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span></div>
+      <p class="label">Signals and ML</p>
+      <div class="tags"><span class="tag">Filtering</span><span class="tag">ICA</span><span class="tag">Feature extraction</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">MATLAB</span></div>
     </section>
 
     <section class="box c5">
@@ -350,17 +364,6 @@
         <li class="in"><a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Research paper</a> published during my B.Tech: predicting the type of cough from its sound</li>
         <li class="in">Certificates: <a href="https://coursera.org/share/a39540822c9c6a16c82b8e56aa4b47bb" target="_blank" rel="noopener">Machine Learning</a>, <a href="https://coursera.org/share/9b32be016fdd17ac5809b3ec17129a2a" target="_blank" rel="noopener">Scalable Data Science</a>, Cybersecurity Essentials</li>
       </ul>
-    </section>
-
-    <!-- ===== skills ===== -->
-    <section class="box c12">
-      <h2>Skills</h2>
-      <p class="label">Testing</p>
-      <div class="tags"><span class="tag">Test planning</span><span class="tag">Regression</span><span class="tag">API testing</span><span class="tag">Selenium</span><span class="tag">REST Assured</span><span class="tag">Cucumber</span><span class="tag">TestRail</span><span class="tag">Jira</span><span class="tag">ML testing</span></div>
-      <p class="label">Development</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML / CSS</span><span class="tag">Git</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span></div>
-      <p class="label">Signals and ML</p>
-      <div class="tags"><span class="tag">Filtering</span><span class="tag">ICA</span><span class="tag">Feature extraction</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">NumPy</span><span class="tag">MATLAB</span></div>
     </section>
 
 
