@@ -48,7 +48,8 @@
   .photo { flex: 0 0 132px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px var(--card), 0 0 0 6px var(--rule); }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
   .hero h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px; }
-  .role { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+  .role { font-size: 21px; font-weight: 700; margin: 0; }
+  .focus { font-size: 16px; font-weight: 600; color: var(--germany); margin: 0 0 6px; }
   .where { color: var(--soft); margin: 0 0 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { display: inline-block; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); }
@@ -61,7 +62,8 @@
   .open ul { margin: 0; padding: 0; list-style: none; }
   .open li { padding: 6px 0 6px 22px; position: relative; font-weight: 600; }
   .open li::before { content: ""; position: absolute; left: 0; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--germany); }
-  .open .note { font-size: 14px; color: #3e5f5f; margin-top: 10px; font-weight: 500; }
+  .open .note { font-size: 14px; color: #3e5f5f; margin: 10px 0 0; font-weight: 500; }
+  .open .note + .note { margin-top: 2px; }
 
   /* ---- signal journey ---- */
   .signal-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
@@ -229,7 +231,8 @@
       <div class="photo"><img src="../img/photo.jpg" alt="Photo of Surya Mani Kumar Jakka" width="132" height="132"></div>
       <div>
         <h1>Surya Mani Kumar Jakka</h1>
-        <p class="role">Software Tester and Developer, Signal Processing &amp; ML</p>
+        <p class="role">Software Tester and Developer</p>
+        <p class="focus">with a focus on signal processing and machine learning</p>
         <p class="where">From India · in Paderborn, Germany since April 2023</p>
         <div class="actions">
           <a class="btn main" href="mailto:suryamanikumarj@gmail.com" data-write>Write to me</a>
@@ -247,7 +250,8 @@
         <li>Junior software development</li>
         <li>Master's thesis in signal processing / ML</li>
       </ul>
-      <p class="note">On-site or hybrid · English C1 · German A1, learning</p>
+      <p class="note">On-site or hybrid</p>
+      <p class="note">English C1 · German A1 · Hindi B1 · Telugu (native)</p>
     </section>
 
     <!-- ===== built by me ===== -->
@@ -309,24 +313,19 @@
       </div>
     </section>
 
-    <section class="box proj c4">
-      <div class="number">78 %<small>movements</small></div>
-      <h3>Hand and foot movements from EEG</h3>
-      <div class="meta">Paderborn University, 2025 · Python, MNE, LSTM</div>
-      <p>Brain-computer interface basics. I built the noise and blink removal and the LSTM models.</p>
-    </section>
-    <section class="box proj c4">
-      <div class="number">Live<small>website</small></div>
-      <h3>isgpaderborn.de</h3>
-      <div class="meta">ISG Paderborn, 2026 · HTML, CSS</div>
-      <p>Events, a step-by-step guide for new Indian students, university dates and partners. <a href="https://isgpaderborn.de" target="_blank" rel="noopener">Visit</a></p>
-    </section>
-    <section class="box proj c4">
+    <section class="box proj c6">
       <div class="number">2020<small>paper</small></div>
       <h3>What kind of cough is it?</h3>
       <div class="meta">B.Tech research · STFT, audio</div>
       <p>Telling wet, dry, flu and speech coughs apart from their sound. Published in <i>Test Engineering and Management</i>, 2020.</p>
       <a class="go" href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Read the paper ↗</a>
+    </section>
+
+    <section class="box proj c6">
+      <div class="number">Java<small>application</small></div>
+      <h3>Insurance Management System</h3>
+      <div class="meta">B.Tech project · Java, OOP, Eclipse</div>
+      <p>A desktop application that calculates and tracks monthly insurance payments, sends automatic payment reminders and stores the records.</p>
     </section>
 
     <!-- ===== work and study ===== -->
@@ -346,7 +345,6 @@
       <h2>Achievements</h2>
       <ul class="ach">
         <li>President of ISG Paderborn: two awards at Intercultural Week 2026, Diwali Night with AStA</li>
-        <li>Built and run isgpaderborn.de</li>
         <li>Promoted twice: at IBM and at Metamorphosis</li>
         <li>Published my EEG project as a tested open-source pipeline</li>
         <li class="in"><a href="http://www.testmagzine.biz/index.php/testmagzine/article/view/11966/9118" target="_blank" rel="noopener">Research paper</a> published during my B.Tech: predicting the type of cough from its sound</li>
@@ -370,7 +368,8 @@
     <section class="box contact c12">
       <p>Looking for someone who tests carefully and also builds? Let's talk.</p>
       <div class="actions">
-        <a class="btn main" href="mailto:suryamanikumarj@gmail.com">suryamanikumarj@gmail.com</a>
+        <a class="btn main" href="mailto:suryamanikumarj@gmail.com" data-write>Write to me</a>
+        <a class="btn" href="mailto:suryamanikumarj@gmail.com">suryamanikumarj@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/jsuryamani" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn cv" href="../cv.pdf" target="_blank" rel="noopener" hidden>CV</a>
       </div>
