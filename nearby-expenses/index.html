@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nearby Expenses</title>
+<meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232340e0' d='M12 1C7 1 4 5 4 9c0 6 8 14 8 14s8-8 8-14c0-4-3-8-8-8z'/%3E%3Ccircle cx='12' cy='9' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' data: blob: https://overpass-api.de https://overpass.private.coffee">
+<link rel="stylesheet" href="map/leaflet.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b1230;--soft:#6a5270;--line:#e3d8e4;--fill:#f0edf4;--page:#f5f3f7;--acc:#2340e0;--on:#fff;--bad:#c21d3a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:22px;line-height:1.2}h2{font-size:20px;line-height:1.2}h3{font-size:17px}
+main,header{max-width:1000px;margin:auto;padding:16px}header{padding-block:8px;flex-wrap:nowrap!important}#top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+input,select{width:100%}button{cursor:pointer;font-weight:500}
+button.p,label.p{background:var(--acc);color:var(--on);border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.soft{color:var(--soft)}small{font-size:14px}section{display:grid;gap:18px}section[hidden]{display:none}
+.li{border-top:1px solid var(--line);padding:12px 0}.bad{color:var(--bad)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px;z-index:1000}
+nav button{border:0;flex:1;max-width:150px;padding:6px 2px;font-size:13px;color:var(--soft);display:grid;justify-items:center;gap:2px}nav [aria-current=page]{color:var(--acc);font-weight:700}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{border:0;background:none;padding:10px;width:44px;flex:none}.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}.card>.li:first-of-type{margin-top:8px}.card>.li:last-child{padding-bottom:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="top"><header class="row sp"><h1 id="title"></h1><button class="ic" id="gear"></button></header></div>
+
+<style>
+#mapbox{position:relative;height:300px;background:#e4e0ea}#map{height:100%;z-index:0}#map .leaflet-tile-pane{filter:saturate(.55)}
+.leaflet-container{font:inherit}#map .leaflet-tooltip{font-size:13px;font-weight:600;color:var(--ink);padding:1px 6px;border:0;border-radius:6px}#map .leaflet-popup-content{font-size:15px;margin:12px 16px}
+#pill{position:absolute;top:12px;left:12px;z-index:500;border-radius:22px;background:var(--bg);border:0;box-shadow:0 1px 6px #2b123040;display:flex;align-items:center;gap:8px;font-size:15px}#pill i{width:10px;height:10px;border-radius:5px;background:#8b7d90}#pill.on i{background:#14805e}
+#here{position:absolute;right:12px;bottom:28px;z-index:500;background:var(--bg);border-radius:22px;box-shadow:0 1px 6px #2b123040}
+#offline{position:absolute;left:12px;bottom:28px;z-index:450;background:var(--bg);border-radius:8px;padding:4px 10px;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acts button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:5px;flex:none;display:inline-block;margin-right:8px}.lk{border:0;background:none;color:var(--acc);padding:4px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:500}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.two{display:grid;gap:16px;align-items:start}.two>div,.col{display:grid;gap:16px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--acc)}
+input[type=range]{padding:0;border:0;accent-color:var(--acc);background:none}
+</style>
+<div id="nearby"><div id="mapbox"><div id="map" role="region" aria-label="Map of shops around you"></div><button id="pill" data-a="tab" data-t="settings"></button><button class="ic" id="here" data-a="here" aria-label="Centre the map on me" hidden></button><span id="offline" role="status" hidden></span></div>
+<main><section><div id="warn" class="box" hidden></div><div class="two"><div><div id="money" class="card"></div><div class="acts" id="acts"></div><div id="near" class="card"></div></div><div><div id="cats" class="card"></div><div id="log" class="card"></div></div></div></section></main></div>
+<main id="settings" hidden><section><div class="two"><div><div id="place" class="card"></div><div id="stat" class="box"></div><div id="sets" class="card"></div></div><div><div id="buds" class="card"></div><div id="pc" class="box" hidden></div>
+<div class="card col"><h2>Data and privacy</h2><p>Your bills, budgets and photos stay in this browser. Clearing the browser data deletes them. OpenStreetMap servers receive the area around you to show the map and find shops.</p><div class="row"><button data-a="clear">Delete all data</button></div><p class="soft"><small>Browser version 1.7. Map and shop data © OpenStreetMap contributors.</small></p></div></div></div></section></main>
+
+<style>
+.bar{height:10px;background:var(--fill);border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}.bar .over{background:var(--bad)}
+.big{font-size:40px;line-height:1;font-weight:700}
+.bud{width:96px}summary{cursor:pointer;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.it{display:grid;grid-template-columns:1fr 96px;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.who{grid-column:1/-1}.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.f3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.scan{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+label.p{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:8px 14px;font-weight:500;cursor:pointer}label.p:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:12px;z-index:1001;width:max-content;max-width:calc(100% - 32px)}#toast[hidden]{display:none}#toast button{background:none;border:0;text-decoration:underline}
+</style>
+<main id="spending" hidden><section id="sp"></section></main>
+<main id="add" hidden><section>
+<div class="scan"><p>Photograph the bill flat and in good light. It is read in your browser and never uploaded.</p>
+<div class="row"><label class="p" for="cam">Take photo<input class="file" id="cam" type="file" accept="image/*" capture="environment"></label><label class="p" for="file">Choose photo<input class="file" id="file" type="file" accept="image/*"></label></div><p id="scanmsg" role="status"></p></div>
+<div id="form" class="card"></div></section></main>
+<main id="split" hidden><section id="spl"></section></main>
+<main id="list" hidden><section id="lst"></section></main>
+<nav aria-label="Main"></nav>
+<style>#setup{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;padding:20px 16px;max-width:600px;margin:auto}#setup h1{font-size:28px}
+#cl{overflow-y:auto;align-content:start;display:grid;gap:4px}#cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;border-color:transparent;border-bottom-color:var(--line);border-radius:0}#cl button span+span{color:var(--soft)}#cl [aria-pressed=true]{border:2px solid var(--acc);border-radius:10px;font-weight:700}#setup .col{gap:12px}</style>
+<div id="setup" role="dialog" aria-modal="true" aria-labelledby="st" hidden><div><div class="row sp"><h1 id="st"></h1><button id="sclose" class="lk" data-a="closeset">Cancel</button></div><p class="soft">Your country sets the currency for bills, budgets and alerts. You can change it later in Settings.</p><p class="soft" id="snext">Next, the app asks for your location to show the shops around you.</p></div>
+<input id="cs" type="search" placeholder="Search country" aria-label="Search country" autocomplete="off"><div id="cl"></div>
+<div class="col"><button id="chg" class="lk" data-a="other" hidden>Choose another country</button><div id="curbox"><label for="cur">Currency</label><select id="cur"></select></div><button id="go" class="p" data-a="saveplace"></button></div></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="native.js"></script>
+<script src="map/leaflet.js"></script>
+<script src="map/countries.js"></script>
+<script src="ocr/tesseract.min.js"></script>
+<script src="receipt.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let fmtKey='',fmt;
+const eur=c=>{const k=S.country+S.currency;if(k!==fmtKey){fmtKey=k;fmt=new Intl.NumberFormat(S.country==='IN'?'en-IN':'en',{style:'currency',currency:S.currency||'EUR',currencyDisplay:'narrowSymbol'})}return fmt.format(c/100)};
+// Accepts 3,99 and 3.99, also 1.234,56 and 1,234.56: the last separator marks the cents.
+const cents=v=>{let s=String(v??'').replace(/[\p{Sc}\s]/gu,'');if(S.country==='IN'&&/^-?\d{1,2}(,\d{2})*,\d{3}(\.\d{1,2})?$/.test(s))s=s.replace(/,/g,'');if(/^-?\d{1,3}([.,])\d{3}(?:\1\d{3})*(?!\1)[.,]\d{1,2}$/.test(s)){const i=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));s=s.slice(0,i).replace(/[.,]/g,'')+'.'+s.slice(i+1)}return /^-?\d{1,7}([.,]\d{1,2})?$/.test(s)?Math.round(Number(s.replace(',','.'))*100):NaN};
+const plain=c=>(c/100).toFixed(Math.min(2,(eur(0),fmt.resolvedOptions().maximumFractionDigits)));
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>iso(new Date());
+const uid=()=>Math.random().toString(36).slice(2,9);
+const CATS=['Groceries','Household','Eating out','Health','Other'];
+const COL={Groceries:'#2340e0',Household:'#6b2f8a','Eating out':'#a81f49',Health:'#0d655b',Other:'#2b1230'};
+const COUNTRIES=Object.fromEntries('AED:AE AFN:AF ALL:AL AMD:AM AOA:AO ARS:AR AUD:AU,CC,CX,KI,NF,NR,TV AWG:AW AZN:AZ BAM:BA BBD:BB BDT:BD BHD:BH BIF:BI BMD:BM BND:BN BOB:BO BRL:BR BSD:BS BTN:BT BWP:BW BYN:BY BZD:BZ CAD:CA CDF:CD CHF:CH,LI CLP:CL CNY:CN COP:CO CRC:CR CUP:CU CVE:CV CZK:CZ DJF:DJ DKK:DK,FO,GL DOP:DO DZD:DZ EGP:EG ERN:ER ETB:ET EUR:AD,AT,AX,BE,BG,BL,CY,DE,EE,ES,FI,FR,GF,GP,GR,HR,IE,IT,LT,LU,LV,MC,ME,MF,MQ,MT,NL,PM,PT,RE,SI,SK,SM,VA,XK,YT FJD:FJ FKP:FK GBP:GB,GG,IM,JE GEL:GE GHS:GH GIP:GI GMD:GM GNF:GN GTQ:GT GYD:GY HKD:HK HNL:HN HTG:HT HUF:HU IDR:ID ILS:IL,PS INR:IN IQD:IQ IRR:IR ISK:IS JMD:JM JOD:JO JPY:JP KES:KE KGS:KG KHR:KH KMF:KM KPW:KP KRW:KR KWD:KW KYD:KY KZT:KZ LAK:LA LBP:LB LKR:LK LRD:LR LSL:LS LYD:LY MAD:EH,MA MDL:MD MGA:MG MKD:MK MMK:MM MNT:MN MOP:MO MRU:MR MUR:MU MVR:MV MWK:MW MXN:MX MYR:MY MZN:MZ NAD:NA NGN:NG NIO:NI NOK:NO,SJ NPR:NP NZD:CK,NU,NZ,PN,TK OMR:OM PEN:PE PGK:PG PHP:PH PKR:PK PLN:PL PYG:PY QAR:QA RON:RO RSD:RS RUB:RU RWF:RW SAR:SA SBD:SB SCR:SC SDG:SD SEK:SE SGD:SG SHP:SH SLE:SL SOS:SO SRD:SR SSP:SS STN:ST SYP:SY SZL:SZ THB:TH TJS:TJ TMT:TM TND:TN TOP:TO TRY:TR TTD:TT TWD:TW TZS:TZ UAH:UA UGX:UG USD:AS,BQ,EC,FM,GU,MH,MP,PA,PR,PW,SV,TC,TL,US,VG,VI,ZW UYU:UY UZS:UZ VES:VE VND:VN VUV:VU WST:WS XAF:CF,CG,CM,GA,GQ,TD XCD:AG,AI,DM,GD,KN,LC,MS,VC XCG:CW,SX XOF:BF,BJ,CI,GW,ML,NE,SN,TG XPF:NC,PF,WF YER:YE ZAR:ZA ZMW:ZM'.split(' ').flatMap(x=>{const [c,t]=x.split(':');return t.split(',').map(k=>[k,c])}));
+const nameOf=(type,k)=>{try{return new Intl.DisplayNames('en',{type}).of(k)||k}catch{return k}};
+const KINDS={budget:'Budget left',past:'Past spending at this shop',list:'Shopping list items',bill:'Reminder to add the bill after a visit'};
+const TABS={nearby:'Home',spending:'Spending',add:'Add bill',split:'Split',list:'List',settings:'Settings'};
+const ICON={nearby:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',spending:'M5 20v-7M12 20V5M19 20v-11',add:'M12 5v14M5 12h14',split:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 2.800 3 6',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',settings:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',back:'M15 5l-7 7 7 7',here:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3'};
+const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const blank=(shop='')=>({shop,date:'',payer:'You',total:null,items:[{name:'',amt:'',cat:shopCat(shop),who:['You']}]});
+let N={shops:[],log:[]};
+const known=()=>[...new Set([...N.shops.map(s=>s.n),...S.bills.map(b=>b.shop)])];
+const shopCat=n=>[...N.shops.map(s=>({n:s.n,c:s.cat})),...(N.log||[]).map(l=>({n:l.shop,c:l.cat}))].find(s=>s.n===n)?.c||'Groceries';
+function seed(){return{country:'',currency:'EUR',radius:200,gap:10,on:{budget:true,past:true,list:true,bill:true},muted:[],people:['You'],budgets:Object.fromEntries(CATS.map(c=>[c,0])),settled:[],bills:[],list:[],draft:blank(),tab:'nearby'}}
+let S={bills:[]};S=seed();let undo=null,tt=0,busy=false;
+try{const v=JSON.parse(Native.load());if(v?.bills)S={...S,...v}}catch{}
+if(S.tab==='settings')S.tab='nearby';
+const save=()=>{const shops={},list={};for(const b of month()){const v=sum(b.items,i=>share(i,'You'));shops[b.shop]=(shops[b.shop]||0)+v}for(const i of S.list)if(!i.done)list[i.cat]=(list[i.cat]?list[i.cat]+', ':'')+i.t;
+ Native.save(JSON.stringify(S),JSON.stringify({prefix:eur(0).replace(/[\d.,\s]+$/,x=>x.match(/^\s*/)[0]),decimals:fmt.resolvedOptions().maximumFractionDigits,indian:S.country==='IN',radius:S.radius,gap:S.gap,on:S.on,muted:S.muted,month:today().slice(0,7),budgets:S.budgets,spent:Object.fromEntries(CATS.map(c=>[c,spentCat(c)])),shops,list}))};
+
+// Splits an item exactly: leftover cents go to the first people.
+const share=(it,p)=>{const k=it.who.indexOf(p);if(k<0)return 0;const n=it.who.length,b=Math.trunc(it.amt/n),r=it.amt-b*n;return b+(k<Math.abs(r)?Math.sign(r):0)};
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const month=()=>S.bills.filter(b=>b.date.slice(0,7)===today().slice(0,7));
+const spentCat=c=>sum(month(),b=>sum(b.items.filter(i=>i.cat===c),i=>share(i,'You')));
+const balance=p=>sum(S.bills,b=>b.payer==='You'?sum(b.items,i=>share(i,p)):b.payer===p?-sum(b.items,i=>share(i,'You')):0)-sum(S.settled.filter(s=>s.p===p),s=>s.amt);
+
+function toast(m,u){$('toast').textContent=m+' ';if(u){undo=u;const b=document.createElement('button');b.textContent='Undo';b.dataset.a='undo';$('toast').append(b)}$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+function change(m,f){const u=JSON.stringify(S);f();save();render();toast(m,u)}
+
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString()};
+const line=n=>n.length>16?n.slice(0,15)+'…':n;
+// Street map of the shops, with the alert distance drawn around the person.
+let map,ring,me,pins,follow=true,ringR=0,tilesBad=false,shown='';
+function note(){const b=window.BOXES?.[S.country],out=hasPos()&&b&&(N.lat<b[4]-.5||N.lat>b[6]+.5||N.lon<b[5]-.5||N.lon>b[7]+.5);
+ const t=tilesBad?'The map needs internet':out?`You are outside ${nameOf('region',S.country)}`:N.running&&!hasPos()?'Finding your position...':'';$('offline').textContent=t;$('offline').hidden=!t}
+const hasPos=()=>N.running&&N.lat!=null;
+function drawMap(){
+ const ok=hasPos(),b=window.BOXES?.[S.country];$('here').hidden=!ok;if(!window.L)return;
+ if(!map){
+  map=L.map('map',{zoomControl:false,maxZoom:19}).setView([30,10],2);map.attributionControl.setPrefix(false);
+  const t=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  t.on('tileerror',()=>{tilesBad=true;note()});t.on('tileload',()=>{if(tilesBad){tilesBad=false;note()}});
+  ring=L.circle([0,0],{radius:S.radius,color:'#2340e0',weight:2,fillOpacity:.08,interactive:false});pins=L.layerGroup().addTo(map);
+  me=L.circleMarker([0,0],{radius:10,color:"#fff",weight:3,fillColor:"#e8590c",fillOpacity:1,interactive:false});
+  map.on('dragstart',()=>follow=false).on('moveend popupclose',()=>setTimeout(drawPins))}
+ map.invalidateSize();note();
+ if(!ok){
+  // No position yet: show the chosen country.
+  ring.remove();me.remove();pins.clearLayers();ringR=0;follow=true;
+  if(b&&shown!==S.country){shown=S.country;map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{animate:false,maxZoom:16})}
+  return}
+ shown='';const at=[N.lat,N.lon];ring.setLatLng(at).setRadius(S.radius).addTo(map);me.setLatLng(at).addTo(map);
+ if(follow||ringR!==S.radius){ringR=S.radius;map.fitBounds(L.latLng(at).toBounds(S.radius*2.15),{animate:false})}
+ drawPins()}
+// Shows a name only where it covers neither another name, the person nor a button.
+function drawPins(){
+ if(!map||!hasPos()||map._popup?.isOpen())return;pins.clearLayers();
+ const shops=N.shops.filter(s=>!S.muted.includes(s.cat)),{x:W,y:H}=map.getSize(),u=map.latLngToContainerPoint(me.getLatLng());
+ const taken=[[u.x-16,u.y-16,32,32],[0,0,190,64],[W-64,H-84,64,84],[0,H-26,W,26]],free=(x,y,w,h)=>x>=2&&x+w<=W-2&&y>=2&&!taken.some(t=>x<t[0]+t[2]&&t[0]<x+w&&y<t[1]+t[3]&&t[1]<y+h);
+ const r=shops.length>20?5:7,names=new Set();
+ for(const s of shops){
+  const m=L.circleMarker([s.lat,s.lon],{radius:r,color:'#fff',weight:r>5?2:1.5,fillColor:COL[s.cat]||COL.Other,fillOpacity:1}).bindPopup(`<strong>${esc(s.n)}</strong><br>${esc(s.cat)}, ${s.d} m`);
+  if(names.size<5&&!names.has(s.n)){const t=line(s.n),c=map.latLngToContainerPoint([s.lat,s.lon]),w=t.length*8+16,h=24;
+   const dir=[['top',c.y-12-h],['bottom',c.y+12]].find(([,y])=>free(c.x-w/2,y,w,h));
+   if(dir){taken.push([c.x-w/2-4,dir[1]-4,w+8,h+8]);names.add(s.n);m.bindTooltip(esc(t),{permanent:true,direction:dir[0],offset:[0,dir[0]==='top'?-6:6]})}}
+  pins.addLayer(m)}
+ me.bringToFront()}
+const left=c=>{const b=S.budgets[c]||0,s=spentCat(c);return b?s>b?`<span class="bad">${eur(s-b)} over</span>`:`${eur(b-s)} left`:s?`${eur(s)} spent`:''};
+const meter=(s,b)=>`<div class="bar"><i class="${b&&s>b?'over':''}" style="width:${b?Math.max(0,Math.min(100,s/b*100)):0}%"></i></div>`;
+const bar=c=>{const s=spentCat(c),b=S.budgets[c]||0;return `<div class="li"><div class="row sp"><span><i class="dot" style="background:${COL[c]}"></i>${c}</span><strong>${eur(s)}</strong></div>${b?meter(s,b)+`<small class="soft">${left(c)} of ${eur(b)}</small>`:'<small class="soft">No budget set</small>'}</div>`};
+// What needs the person's attention, or null when alerts work.
+function problem(){const b=(a,t)=>`<button class="p" data-a="${a}">${t}</button>`;
+ return !N.watch?['Shop alerts are off','Turn them on to see your position and the shops around you on the map. You also get a message near a shop while this page is open.',b('on','Turn on alerts')]
+ :!N.location?['Exact location is needed','Allow location for this site in your browser, then turn alerts on again.',b('on','Try again')]
+ :!N.gps?['Location is switched off','Switch it on to get shop alerts.',b('gps','Switch on location')]
+ :!N.running?['Alerts are paused','Start them again to get shop alerts.',b('on','Start again')]
+ :!N.notify?['Notifications are blocked','You will not see shop alerts until you allow them.',b('perm','Allow notifications')]:null}
+let sig='',allNear=false,allLog=false;
+function nearby(force){
+ try{N={shops:[],log:[],...JSON.parse(Native.status())}}catch{}
+ const s=JSON.stringify(N)+Math.floor(Date.now()/60000);if(!force&&s===sig)return;sig=s;
+ const p=problem(),box=p?`<h2>${p[0]}</h2><p>${p[1]}</p><div class="row">${p[2]}</div>`:'';
+ if(S.tab==='settings'){
+  $('stat').innerHTML=(p?box:`<h2>Alerts are on</h2><p>${N.state?esc(N.state):N.accuracy==null?'Waiting for your position. This is faster outdoors.':`Position accurate to about ${N.accuracy} m.`}</p>${N.always?'':'<p>To keep alerts after a phone restart, set location to "Allow all the time".</p>'}<div class="row"><button data-a="test">Send test alert</button><button data-a="off">Turn off</button>${N.always?'':'<button data-a="always">Allow all the time</button>'}</div>`);return}
+ const on=N.running&&!p;
+ $('pill').className=on?'on':'';$('pill').innerHTML=`<i></i>${on?`Alerts on, ${S.radius} m`:N.running?'Alerts blocked':'Alerts off'}`;
+ $('warn').hidden=!p;if(p)$('warn').innerHTML=box;
+ drawMap();
+ const tot=sum(CATS,spentCat),bud=sum(CATS,c=>S.budgets[c]||0),d=new Date(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+ $('money').innerHTML=bud?`<p class="soft">${tot>bud?'Over budget this month':'Left to spend this month'}</p><p class="big ${tot>bud?'bad':''}">${eur(Math.abs(bud-tot))}</p>${meter(tot,bud)}<div class="row sp" style="margin-top:8px"><small>${eur(tot)} spent of ${eur(bud)}</small>${tot<bud?`<small>${eur(Math.floor((bud-tot)/days))} a day for ${days} ${days===1?'day':'days'}</small>`:''}</div>`:`<p class="soft">Spent this month</p><p class="big">${eur(tot)}</p><button class="lk" data-a="tab" data-t="settings">Set a monthly budget</button>`;
+ const open=S.list.filter(i=>!i.done).length;
+ $('acts').innerHTML=`<button class="p" data-a="tab" data-t="add">${icon('add')}Add bill</button><button data-a="tab" data-t="list">${icon('list')}${open?open+' to buy':'Shopping list'}</button>`;
+ const near=N.shops.filter(s=>!S.muted.includes(s.cat)),nv=near.slice(0,allNear?12:3);
+ $('near').innerHTML='<h2>Near you</h2>'+(nv.map(s=>`<div class="li"><div class="row sp" style="flex-wrap:nowrap"><span><i class="dot" style="background:${COL[s.cat]||COL.Other}"></i><strong>${esc(s.n)}</strong></span><strong style="flex:none">${s.d} m</strong></div><small class="soft">${esc(s.cat)}${left(s.cat)?', '+left(s.cat):''}</small><div class="row" style="margin-top:8px"><button data-a="bill" data-n="${esc(s.n)}">Add bill</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${Number(s.lat)},${Number(s.lon)}" aria-label="Walking route to ${esc(s.n)} in Google Maps">Route</a></div></div>`).join('')||`<p class="soft li">${N.state?esc(N.state):hasPos()?'No shops found around you yet.':'Shops appear here when your position is known.'}</p>`)+(near.length>3?`<button class="lk" data-a="more" data-k="near">${allNear?'Show fewer':'Show more shops'}</button>`:'');
+ const cs=CATS.filter(c=>spentCat(c)||S.budgets[c]);
+ $('cats').innerHTML='<div class="row sp"><h2>This month</h2><button class="lk" data-a="tab" data-t="spending">See bills</button></div>'+(cs.map(bar).join('')||'<p class="soft li">Your spending by category appears here after your first bill.</p>');
+ $('log').innerHTML=`<div class="row sp"><h2>Recent alerts</h2>${N.log.length?'<button class="lk" data-a="clearlog">Clear</button>':''}</div>`+(N.log.slice(0,allLog?15:3).map(l=>`<div class="li"><strong>${esc(l.shop)}${l.bill?'':`, ${l.d} m away`}</strong> <small class="soft">${ago(l.t)}</small><p>${esc(l.m)}</p>${l.bill?`<button data-a="bill" data-n="${esc(l.shop)}">Add bill</button>`:''}</div>`).join('')||'<p class="soft li">No alerts yet.</p>')+(N.log.length>3?`<button class="lk" data-a="more" data-k="log">${allLog?'Show fewer':'Show more alerts'}</button>`:'')}
+const chk=(id,d,on,t)=>`<label class="chk" for="${id}"><input type="checkbox" id="${id}" ${d} ${on?'checked':''}>${t}</label>`;
+const sel=(id,a,v,f)=>`<select id="${id}">${a.map(x=>`<option value="${x}" ${x===v?'selected':''}>${f(x)}</option>`).join('')}</select>`;
+const pick={c:''};
+function countries(){const q=$('cs').value.trim().toLowerCase(),a=Object.keys(COUNTRIES).map(k=>[k,nameOf('region',k)]).sort((x,y)=>x[1].localeCompare(y[1])).filter(([k,n])=>pick.c&&!q?k===pick.c:n.toLowerCase().includes(q));
+ $('cl').innerHTML=a.map(([k,n])=>`<button data-a="pick" data-c="${k}" aria-pressed="${k===pick.c}"><span>${esc(n)}</span><span>${COUNTRIES[k]}</span></button>`).join('')||'<p class="soft li">No country with this name.</p>';
+ $('curbox').hidden=$('chg').hidden=!pick.c;$('go').disabled=!pick.c}
+function setup(){pick.c=S.country;const first=!S.country;$('cs').value='';
+ $('cur').innerHTML=[...new Set(Object.values(COUNTRIES))].sort().map(c=>`<option value="${c}">${c}, ${esc(nameOf('currency',c))}</option>`).join('');$('cur').value=S.currency;
+ $('st').textContent=first?'Where do you shop?':'Country and currency';$('sclose').hidden=first;$('go').textContent=first?'Continue':'Save';$('snext').hidden=!first;$('setup').hidden=false;countries()}
+function sets(){$('place').innerHTML=`<div class="row sp"><h2>Country and currency</h2><button class="lk" data-a="place">Change</button></div><p>${esc(S.country?nameOf('region',S.country):'Not chosen')}, ${esc(nameOf('currency',S.currency))} (${esc(S.currency)})</p>`;$('buds').innerHTML=`<h2>Monthly budgets</h2>${CATS.map((c,i)=>`<div class="li row sp"><label for="b${i}"><i class="dot" style="background:${COL[c]}"></i>${c}</label><input class="bud" id="b${i}" inputmode="decimal" data-bud="${c}" value="${S.budgets[c]?plain(S.budgets[c]):''}" placeholder="0.00" aria-label="${c} monthly budget"></div>`).join('')}`;
+ $('sets').innerHTML='<h2>What alerts you</h2>'+Object.entries(KINDS).map(([k,t])=>chk('on-'+k,`data-on="${k}"`,S.on[k],t)).join('')+'<h3 style="margin-top:12px">Kinds of shops</h3>'+CATS.map((c,i)=>chk('mc'+i,`data-mute="${c}"`,!S.muted.includes(c),c)).join('')+`<label for="rad">Alert distance</label>${sel('rad',[100,200,300],S.radius,r=>r+' m')}<label for="gap">Time between shop alerts</label>${sel('gap',[0,5,10,30,60],S.gap,g=>g?`At least ${g} min`:'No pause')}<p class="soft"><small>Each shop alerts once a day. Shop alerts pause at driving speed.</small></p>`}
+
+function spending(){
+ const tot=sum(CATS,spentCat),bud=sum(CATS,c=>S.budgets[c]);
+ $('sp').innerHTML=`<div class="two"><div><div class="card"><p class="soft">Your share this month</p><p class="big">${eur(tot)}</p>${bud?`<p class="soft">of ${eur(bud)} budget</p>`:''}</div><div class="card"><div class="row sp"><h2>Categories</h2><button class="lk" data-a="tab" data-t="settings">Edit budgets</button></div>${CATS.map(bar).join('')}</div></div>
+ <div class="card" style="display:block"><h2>Bills</h2>${[...S.bills].sort((a,b)=>b.date.localeCompare(a.date)).map(b=>`<details class="li"><summary><span><strong>${esc(b.shop)}</strong><br><small class="soft">${esc(b.date)}, paid by ${esc(b.payer)}</small></span><strong>${eur(sum(b.items,i=>i.amt))}</strong></summary>${b.items.map(i=>`<div class="row sp"><span>${esc(i.name)} <small class="soft">${esc(i.cat)}, ${esc(i.who.join(', '))}</small></span><span>${eur(i.amt)}</span></div>`).join('')}<button data-a="del" data-id="${esc(b.id)}">Delete bill</button></details>`).join('')||'<p class="soft li">No bills yet. Add your first one.</p>'}</div></div>`}
+
+let pcSig='';
+function desktop(force){let p={};try{p=JSON.parse(Native.desktopStatus())}catch{}
+ const s=JSON.stringify(p);if(!force&&s===pcSig)return;pcSig=s;let h='<h2>Show on computer</h2>';
+ if(!p.on)h+=`<p>See your bills live in a browser on your laptop. No account needed.</p>${p.failed?'<p class="bad">This could not be started. Close the app fully and try again.</p>':''}<div class="row"><button class="p" data-a="pcon">Turn on</button></div>`;
+ else{const u=p.urls||[];
+  h+=u.length?`<p>${p.emulator?`This is a virtual phone. First run this in the laptop's terminal: <code>adb forward tcp:${p.port} tcp:${p.port}</code>`:'Connect the laptop to the same Wi-Fi.'} Then open this address in its browser:</p>${u.map(x=>`<p style="font-size:20px;font-weight:700;overflow-wrap:anywhere">${esc(x)}</p>`).join('')}<p>and type this code:</p><p class="big" style="letter-spacing:.08em">${esc(p.code.slice(0,3)+' '+p.code.slice(3))}</p>`:'<p class="bad">Connect this phone to Wi-Fi first.</p>';
+  h+=`<p>${p.active?'A computer is showing your bills now.':p.linked?`${p.linked} linked ${p.linked===1?'browser':'browsers'}, not open now.`:'No browser linked yet.'}</p><p class="soft"><small>Use this on your home Wi-Fi only. The connection is not encrypted, so avoid public or shared networks.</small></p><div class="row"><button data-a="pcoff">Turn off</button>${p.linked?'<button data-a="pcunlink">Unlink all browsers</button>':''}</div>`}
+ $('pc').innerHTML=h}
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+function form(){const d=S.draft;
+ $('form').innerHTML=`<div class="f3"><div><label for="d-shop">Shop</label><input id="d-shop" data-d="shop" list="shops" value="${esc(d.shop)}"><datalist id="shops">${known().map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div><div><label for="d-date">Date</label><input id="d-date" type="date" data-d="date" value="${esc(d.date||today())}"></div><div><label for="d-payer">Paid by</label><select id="d-payer" data-d="payer">${opts(S.people,d.payer)}</select></div></div>
+ <div class="row" style="padding:16px 0"><button data-a="all">Split every item with everyone</button></div>
+ ${d.items.map((i,k)=>`<div class="it"><input id="n${k}" data-i="${k}" data-f="name" value="${esc(i.name)}" placeholder="Item" aria-label="Item name"><input id="a${k}" data-i="${k}" data-f="amt" inputmode="decimal" value="${esc(i.amt)}" placeholder="0.00" aria-label="Price"><select id="c${k}" data-i="${k}" data-f="cat" aria-label="Category">${opts(CATS,i.cat)}</select><button data-a="rm" data-k="${k}">Remove</button><div class="who row" role="group" aria-label="Shared by">${S.people.map(p=>`<button data-a="who" data-k="${k}" data-p="${esc(p)}" aria-pressed="${i.who.includes(p)}">${esc(p)}</button>`).join('')}</div></div>`).join('')}
+ <div class="row sp li"><button data-a="row">Add item</button><strong id="tot"></strong></div><p id="err" class="bad" role="alert"></p><div class="row"><button class="p" data-a="savebill">Save bill</button><button data-a="cleardraft">Clear</button></div>`;total()}
+function total(){const t=sum(S.draft.items,i=>cents(i.amt)||0),w=S.draft.total;$('tot').textContent='Total '+eur(t);$('err').textContent=w!=null&&w!==t?`The bill says ${eur(w)}, but the items add up to ${eur(t)}. Check the prices before saving.`:''}
+
+function split(){
+ $('spl').innerHTML=`<div class="card"><h2>Who owes whom</h2>${S.people.filter(p=>p!=='You').map(p=>{const b=balance(p);return `<div class="li row sp"><span><strong>${esc(p)}</strong><br>${b>0?`owes you ${eur(b)}`:b<0?`You owe ${eur(-b)}`:'All settled'}</span>${b?`<button data-a="settle" data-p="${esc(p)}">Mark as paid</button>`:''}</div>`}).join('')||'<p class="soft li">Add a friend or flatmate to start splitting.</p>'}</div><p class="soft"><small>Balances cover all bills, and only what is between you and each person.</small></p><form id="pf" class="row"><input id="person" placeholder="Name" aria-label="New person" style="flex:1" maxlength="24"><button class="p">Add person</button></form>`}
+function list(){
+ $('lst').innerHTML=`<form id="lf" class="f3"><input id="li-t" placeholder="What do you need?" aria-label="List item" maxlength="60"><select id="li-c" aria-label="Category">${opts(CATS,'Groceries')}</select><button class="p">Add to list</button></form><div class="card">${S.list.map(i=>`<div class="li row sp"><label class="chk" for="l-${esc(i.id)}"><input type="checkbox" id="l-${esc(i.id)}" data-l="${esc(i.id)}" ${i.done?'checked':''}><span>${i.done?'<s>':''}${esc(i.t)}${i.done?'</s>':''} <small class="soft">${esc(i.cat)}</small></span></label><button data-a="ldel" data-id="${esc(i.id)}" aria-label="Remove ${esc(i.t)}">Remove</button></div>`).join('')||'<p class="soft li">Your list is empty.</p>'}</div><p class="soft"><small>The app reminds you near shops of the same category.</small></p>`}
+
+function render(){for(const t in TABS)$(t).hidden=t!==S.tab;const set=S.tab==='settings';$('title').textContent=S.tab==='nearby'?'Nearby Expenses':TABS[S.tab];
+ $('gear').dataset.a='tab';$('gear').dataset.t=set?'nearby':'settings';$('gear').innerHTML=icon(set?'back':'settings');$('gear').ariaLabel=set?'Back to Home':'Settings';$('gear').style.order=set?-1:1;$('title').style.flex='1';$('here').innerHTML=icon('here');
+ document.querySelector('nav').innerHTML=Object.entries(TABS).filter(([k])=>k!=='settings').map(([k,t])=>`<button data-a="tab" data-t="${k}" ${k===S.tab?'aria-current="page"':''}>${icon(k)}${t}</button>`).join('');
+ ({nearby(){nearby(true)},spending,add:form,split,list,settings(){nearby(true);sets();desktop(true)}})[S.tab]()}
+function go(t){S.tab=t;save();render();scrollTo(0,0)}
+
+const fill=b=>{S.draft={shop:String(b.shop||'').slice(0,60),date:/^\d{4}-\d\d-\d\d$/.test(b.date)?b.date:'',payer:'You',total:Number.isFinite(b.total)?b.total:null,items:b.items.map(([name,amt,cat])=>({name:String(name||'').slice(0,80),amt:String(amt??''),cat:CATS.includes(cat)?cat:'Other',who:['You']}))};save();form()};
+async function shrink(f){const im=await createImageBitmap(f),k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('image')),'image/png'))}
+let reader=null;const base=new URL('.',location.href).href;
+async function scan(f){
+ if(busy)return;busy=true;const m=$('scanmsg');m.textContent='Reading the bill...';
+ try{
+  let img;try{img=await shrink(f)}catch{m.textContent='This photo could not be opened. Try a JPG or PNG.';return}
+  if(!reader)reader=await Tesseract.createWorker('deu+eng',1,{workerPath:base+'ocr/worker.min.js',corePath:base+'ocr',langPath:base+'ocr',gzip:false,cacheMethod:'none',workerBlobURL:false,logger:p=>{if(p.status==='recognizing text')m.textContent=`Reading the bill... ${Math.round(p.progress*100)}%`}});
+  await reader.setParameters({tessedit_pageseg_mode:'4',preserve_interword_spaces:'1'});
+  const {data}=await reader.recognize(img),r=readReceipt(data.text,S.country==='US');
+  if(!r.items.length){m.textContent='No items found. Try a sharper photo, or enter them below.';return}
+  fill(r);
+  m.textContent=`Found ${r.items.length} items${r.items.some(i=>!i[1])?', but some prices were unreadable. Fill in the empty ones':'. Check names and prices'}, then choose who shares each one.`
+ }catch(e){console.error(e);m.textContent='The scan did not work. Try again, or enter the items below.'}
+ finally{busy=false;$('file').value=$('cam').value=''}}
+
+const ACT={
+ tab:e=>go(e.t),
+ pcon(){Native.desktop(true);desktop()},pcoff(){Native.desktop(false);desktop()},pcunlink(){Native.desktopUnlink();desktop();toast('All browsers are unlinked.')},
+ on(){Native.watch(true)},off(){Native.watch(false)},perm(){Native.settings('app')},gps(){Native.settings('gps')},always(){Native.always()},test(){Native.test();setTimeout(nearby,400)},clearlog(){Native.clearLog();nearby()},
+ here(){follow=true;map?.closePopup();drawMap()},more(e){if(e.k==='near')allNear=!allNear;else allLog=!allLog;nearby(true)},
+ bill(e){const d=S.draft;if(d.items.some(i=>i.name||i.amt))d.shop=d.shop||e.n;else S.draft=blank(e.n);go('add')},
+ row(){const l=S.draft.items.at(-1);S.draft.items.push({name:'',amt:'',cat:l?.cat||'Groceries',who:[...(l?.who||['You'])]});save();form();$('n'+(S.draft.items.length-1)).focus()},
+ rm(e){S.draft.items.splice(+e.k,1);if(!S.draft.items.length)S.draft.items=blank().items;save();form()},
+ who(e){const i=S.draft.items[+e.k],w=i.who.includes(e.p)?i.who.filter(p=>p!==e.p):[...i.who,e.p];if(!w.length)return toast('Someone has to pay for this item.');i.who=S.people.filter(p=>w.includes(p));save();form();document.querySelector(`[data-a=who][data-k="${+e.k}"][data-p="${CSS.escape(e.p)}"]`)?.focus()},
+ all(){S.draft.items.forEach(i=>i.who=[...S.people]);save();form()},
+ cleardraft(){change('Bill cleared.',()=>S.draft=blank())},
+ savebill(){const d=S.draft,it=d.items.filter(i=>i.name.trim()||String(i.amt).trim());
+  const er=!d.shop.trim()?'Enter the shop name.':!it.length?'Add at least one item.':it.some(i=>!Number.isFinite(cents(i.amt)))?'Every item needs a price, such as 2.49.':'';
+  if(er){$('err').textContent=er;return}
+  change('Bill saved.',()=>{S.bills.push({id:uid(),shop:d.shop.trim(),date:d.date||today(),payer:d.payer,items:it.map(i=>({...i,name:i.name.trim()||'Item',amt:cents(i.amt)}))});S.draft=blank();S.tab='spending'});$('scanmsg').textContent='';scrollTo(0,0)},
+ del(e){change('Bill deleted.',()=>S.bills=S.bills.filter(b=>b.id!==e.id))},
+ settle(e){change(`${e.p} is settled.`,()=>S.settled.push({p:e.p,amt:balance(e.p)}))},
+ ldel(e){change('Item removed.',()=>S.list=S.list.filter(i=>i.id!==e.id))},
+ clear(){change('All data deleted.',()=>S={...seed(),country:S.country,currency:S.currency})},
+ place(){setup()},other(){pick.c='';countries();$('cs').focus()},closeset(){$('setup').hidden=true},
+ pick(e){pick.c=e.c;$('cur').value=COUNTRIES[e.c];$('cs').value='';countries()},
+ saveplace(){const had=S.bills.length&&S.currency!==$('cur').value,first=!S.country&&!S.bills.length;S.country=pick.c;S.currency=$('cur').value;save();$('setup').hidden=true;render();if(had)toast('Currency changed. Saved amounts keep their numbers and are not converted.');if(first)Native.watch(true)},
+ undo(){if(undo){S=JSON.parse(undo);undo=null;$('toast').hidden=true;save();render()}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a](b.dataset)});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='cs'){countries();return}
+ if(d.d){S.draft[d.d]=t.value;save()}
+ else if(d.f){S.draft.items[+d.i][d.f]=t.value;save();if(d.f==='amt')total()}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if((t.id==='file'||t.id==='cam')&&t.files[0])scan(t.files[0]);
+ else if(d.on){S.on[d.on]=t.checked;save()}
+ else if(d.mute){S.muted=t.checked?S.muted.filter(c=>c!==d.mute):[...S.muted,d.mute];save();nearby(true)}
+ else if(t.id==='rad'||t.id==='gap'){S[t.id==='rad'?'radius':'gap']=+t.value;save();nearby(true)}
+ else if(d.bud){const c=t.value.trim()?cents(t.value):0;if(c>=0)S.budgets[d.bud]=c;else toast('Enter a budget such as 150.');save();t.value=S.budgets[d.bud]?plain(S.budgets[d.bud]):''}
+ else if(d.l){S.list.find(i=>i.id===d.l).done=t.checked;save();list()}});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='lf'){const v=$('li-t').value.trim();if(!v)return;S.list.push({id:uid(),t:v,cat:$('li-c').value,done:false});save();list();$('li-t').focus()}
+ if(e.target.id==='pf'){const v=$('person').value.trim();if(!v)return;if(S.people.some(p=>p.toLowerCase()===v.toLowerCase()))return toast('That name is already here.');S.people.push(v);save();split()}});
+// Called by the Android app.
+window.refresh=()=>{if(S.tab==='nearby'||S.tab==='settings')nearby();if(S.tab==='settings')desktop()};
+window.openBill=n=>ACT.bill({n});
+window.goBack=()=>{if(!$('setup').hidden){if(!S.country)return false;$('setup').hidden=true;return true}if(S.tab==='nearby')return false;go('nearby');return true};
+window.message=t=>toast(t);
+
+setInterval(window.refresh,3000);save();render();if(!S.country)setup();
+}</script></body></html>
