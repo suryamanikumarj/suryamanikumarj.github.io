@@ -1,8 +1,49 @@
 {
   "user": "suryamanikumarj",
-  "generated": "first version, filled by hand",
+  "generated": "2026-12-26 15:43 UTC",
   "projects": [
-    {"name": "EEG-Motor-Movement", "title": "EEG Motor Movement", "description": "Classifying hand and foot movements from EEG: filtering, ICA, segmentation and RNN / LSTM / Bi-LSTM models, with tests on sample data", "url": "https://github.com/suryamanikumarj/EEG-Motor-Movement", "homepage": "https://suryamanikumarj.github.io", "language": "Jupyter Notebook", "topics": [], "stars": 0, "created": "2026-12-21", "updated": "2026-12-21", "new": true, "tests": "passing"},
-    {"name": "Emotion-Recognition", "title": "Emotion Recognition", "description": "Five emotions from 29-channel EEG: tested pipeline from raw signals to a CNN / LSTM ensemble", "url": "https://github.com/suryamanikumarj/Emotion-Recognition", "homepage": "https://suryamanikumarj.github.io", "language": "Python", "topics": [], "stars": 0, "created": "2026-12-20", "updated": "2026-12-20", "new": true, "tests": "passing"}
+    {
+      "name": "EEG-Motor-Movement",
+      "title": "EEG Motor Movement",
+      "description": "Classifying hand and foot movements from EEG: filtering, ICA, segmentation and RNN / LSTM / Bi-LSTM models, with tests on sample data",
+      "url": "https://github.com/suryamanikumarj/EEG-Motor-Movement",
+      "homepage": "https://suryamanikumarj.github.io",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "brain-computer-interface",
+        "deep-learning",
+        "eeg",
+        "lstm",
+        "python",
+        "signal-processing"
+      ],
+      "stars": 0,
+      "created": "2026-12-21",
+      "updated": "2026-12-21",
+      "new": true,
+      "tests": "passing"
+    },
+    {
+      "name": "Emotion-Recognition",
+      "title": "Emotion Recognition",
+      "description": "EEG emotion recognition (Emotiv EPOC Flex): artifact removal, segmentation, differential entropy, CNN / LSTM ensemble, tested pipeline",
+      "url": "https://github.com/suryamanikumarj/Emotion-Recognition",
+      "homepage": "https://suryamanikumarj.github.io",
+      "language": "Python",
+      "topics": [
+        "brain-computer-interface",
+        "deep-learning",
+        "eeg",
+        "emotion-recognition",
+        "python",
+        "signal-processing",
+        "tensorflow"
+      ],
+      "stars": 0,
+      "created": "2026-06-10",
+      "updated": "2026-12-20",
+      "new": false,
+      "tests": "passing"
+    }
   ]
 }
