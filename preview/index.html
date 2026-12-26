@@ -236,6 +236,16 @@
   }
   @media (min-width: 961px) { .hero h1 { font-size: 40px; white-space: nowrap; } }
   .feature.second { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  .auto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .auto-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .auto-card:hover, .auto-card:focus-visible { border-color: var(--germany); outline: none; }
+  .auto-card b { font-size: 16px; }
+  .auto-card .what { font-size: 14px; color: var(--soft); flex: 1; }
+  .auto-card .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; }
+  .auto-card .tags span { padding: 1px 8px; border-radius: 999px; background: #f0f3f6; color: var(--soft); }
+  .auto-card .tags .ok { background: #e3f1f1; color: var(--germany); }
+  .auto-card .tags .new { background: #fbeedf; color: #a85a12; }
+  .auto-note { margin: 12px 0 0; font-size: 13px; color: var(--soft); }
 </style>
 </head>
 <body>
@@ -355,6 +365,13 @@
     </section>
 
 
+    <!-- ===== more on GitHub (filled automatically from data/projects.json) ===== -->
+    <section class="box c12 auto" id="github-projects" hidden>
+      <h2>More on GitHub</h2>
+      <div class="auto-grid" id="auto-grid"></div>
+      <p class="auto-note">This list updates itself from my GitHub repositories.</p>
+    </section>
+
     <!-- ===== skills ===== -->
     <section class="box c7">
       <h2>Skills</h2>
@@ -462,6 +479,40 @@
     new IntersectionObserver((entries, obs) => {
       if (entries[0].isIntersecting) { path.classList.add("play"); obs.disconnect(); }
     }, { threshold: 0.4 }).observe(path);
+  })();
+</script>
+<script>
+  // "More on GitHub": public repositories that are not already shown on this page.
+  // data/projects.json is refreshed every 6 hours by .github/workflows/update-projects.yml.
+  (async () => {
+    const box = document.getElementById("github-projects");
+    const grid = document.getElementById("auto-grid");
+    if (!box) return;
+    const sources = [
+      "https://raw.githubusercontent.com/suryamanikumarj/suryamanikumarj.github.io/main/data/projects.json",
+      "../data/projects.json"
+    ];
+    let data = null;
+    for (const url of sources) {
+      try { const r = await fetch(url, { cache: "no-cache" }); if (r.ok) { data = await r.json(); break; } } catch (e) {}
+    }
+    if (!data) return;
+    const shown = new Set([...document.links].map(a => a.href.replace(/\/$/, "").toLowerCase()));
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const fresh = data.projects.filter(p => !shown.has(p.url.toLowerCase()));
+    if (!fresh.length) return;
+    grid.innerHTML = fresh.map(p => `
+      <a class="auto-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+        <b>${esc(p.title)}</b>
+        <span class="what">${esc(p.description || "New project")}</span>
+        <span class="tags">
+          ${p.new ? '<span class="new">New</span>' : ""}
+          ${p.language ? `<span>${esc(p.language)}</span>` : ""}
+          ${p.tests === "passing" ? '<span class="ok">Tests passing</span>' : ""}
+          <span>Updated ${esc(p.updated)}</span>
+        </span>
+      </a>`).join("");
+    box.hidden = false;
   })();
 </script>
 </body>
